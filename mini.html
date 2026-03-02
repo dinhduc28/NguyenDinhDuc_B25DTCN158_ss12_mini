@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let products = [
+        {
+          id: "P01",
+          name: "LaptopMacBook Pro M3",
+          price: 2000,
+          category: "Laptop",
+          inStock: true,
+        },
+        {
+          id: "P02",
+          name: "Chuột không dây logitech",
+          price: 45,
+          category: "phụ kiện",
+          inStock: true,
+        },
+        {
+          id: "P03",
+          name: "Bàn phím cơ keychron",
+          price: 95,
+          category: "Phụ kiện",
+          inStock: false,
+        },
+        {
+          id: "P04",
+          name: "Màn hình Dell Ultrasharp",
+          price: 450,
+          category: "Màn hình",
+          inStock: true,
+        },
+        {
+          id: "P05",
+          name: "Tai nghe sony Wh-1000XM5",
+          price: 350,
+          category: "Phụ kiện",
+          inStock: true,
+        },
+      ];
+      // availSortedByPrice: giá có sẵn:))
+
+      function availSortedByPrice(list) {
+        return list.filter((p) => p.inStock).sort((a, b) => b.price - a.price);
+      }
+
+      function accessories(list) {
+        return list.filter((p) => p.category === "Phụ kiện").map((p) => p.name);
+      }
+      // accessories : phụ kiện :))
+      // stockValue:tổng giá trị
+
+      function stockValue(list) {
+        return list
+          .filter((p) => p.inStock)
+          .reduce((sum, p) => sum + p.price, 0);
+      }
+
+      console.log(availSortedByPrice(products));
+      console.log(accessories(products));
+      console.log(stockValue(products));
+    </script>
+  </body>
+</html>
